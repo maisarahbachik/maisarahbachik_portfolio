@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maisarah's Portfolio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Instrument+Serif:ital@0;1&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121a22;--serif:"Instrument Serif","Times New Roman",serif;--pink:#f8dcfb;--mint:#d5f8f4;--yellow:#fdf8b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fbfaf6;line-height:1.65;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+section{padding:80px max(22px,calc(50% - 500px))}
+h2{font-size:clamp(2.5rem,8vw,4.8rem);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin:0 0 34px}
+em{font-family:var(--serif);font-weight:400}
+h2 em{font-size:1.2em;background:linear-gradient(transparent 52%,var(--c,var(--mint)) 52% 90%,transparent 90%) left/0 100% no-repeat;transition:background-size 1s .35s;padding-right:.15em}
+h2 em.mint{--c:var(--mint)}h2 em.pink{--c:var(--pink)}h2 em.yellow{--c:var(--yellow)}
+.in h2 em{background-size:100% 100%}
+.reveal>*{opacity:0;translate:0 45px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in>*{opacity:1;translate:0 0}
+.reveal.in>:nth-child(3){transition-delay:.15s}.reveal.in>:nth-child(4){transition-delay:.3s}
+nav{position:fixed;z-index:8;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;max-width:96vw;overflow-x:auto;padding:6px;border-radius:99px;background:rgba(255,255,255,.65);backdrop-filter:blur(10px);white-space:nowrap}
+nav a{padding:4px 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-size:.85rem}nav a:hover{background:#36a9ff;color:#fff}
+#bar{position:fixed;z-index:9;top:0;left:0;height:4px;width:100%;background:#ff77c8;transform:scaleX(0);transform-origin:left}
+
+.slot{position:relative;display:grid;place-items:center;min-height:180px;border:2px dashed rgba(20,70,110,.35);border-radius:14px;background:rgba(255,255,255,.55);color:#446;font-size:.8rem;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.slot:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 16px 30px rgba(0,40,80,.18)}
+.slot.full{border:0;background:none;min-height:0}
+.slot img{width:100%;height:100%;object-fit:contain;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:center}
+.box{border-radius:28px;padding:26px 30px;background:var(--pink)}
+
+#home{position:relative;min-height:100vh;min-height:100svh;padding:0;overflow:hidden;background:linear-gradient(#2787e6,#cfeaff 70%)}
+.hill{position:absolute;left:-25%;right:-25%;bottom:-30%;height:66%;border-radius:50%;background:linear-gradient(#b5e23e,#3d861d 55%)}
+.cloud{position:absolute;width:220px;height:55px;border-radius:99px;background:#fff;filter:blur(10px);animation:drift 45s linear infinite}
+.cloud:after{content:"";position:absolute;left:55px;top:-38px;width:100px;height:90px;border-radius:50%;background:#fff}
+@keyframes drift{from{translate:-320px}to{translate:110vw}}
+.title{position:absolute;z-index:2;left:max(22px,calc(50% - 480px));top:17%}
+h1{margin:0;font-size:clamp(3.6rem,11vw,8rem);font-weight:400;letter-spacing:-.05em;line-height:.8}
+h1>*{display:block;animation:up 1s backwards}
+h1 span{-webkit-text-stroke:1px var(--ink)}
+h1 em{font-size:1.12em;width:max-content;animation-delay:.25s;background:linear-gradient(transparent 22%,var(--pink) 22% 58%,transparent 58%)}
+h1 em.year{font-size:.8em;margin-left:2.2em;background:none;animation-delay:.5s}
+@keyframes up{from{opacity:0;translate:0 45px}}
+.pill{display:inline-block;margin-top:30px;padding:10px 30px;border-radius:99px;border:2px solid #fff;background:linear-gradient(#69c5ff,#229cf5);color:#fff;font-size:1.2rem;animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -9px}}
+.cursor{display:block;width:30px;margin-left:8px;animation:point 2.2s ease-in-out infinite}
+@keyframes point{50%{translate:14px -10px}}
+#home .slot{position:absolute;right:max(16px,calc(50% - 500px));bottom:0;width:min(380px,56vw);height:66%;border-radius:200px 200px 0 0;z-index:1}
+#home .slot.full img{object-position:bottom}
+#home .slot.full{box-shadow:none}
+
+#about .aboutbox{background:#dff1fc;margin-top:-62px;padding-top:48px}
+#about h2{position:relative;z-index:1;margin:0 0 0 30px}#about h2 em{font-size:1.9em;background:none}
+#about .slot{min-height:340px}
+
+#education{background:linear-gradient(90deg,#1896e6 42%,#fdfcf0 42%)}
+#education .slot{min-height:380px}
+.years{display:grid;grid-template-columns:120px 1fr;gap:16px;margin-bottom:28px;transition:translate .3s}
+.years:hover{translate:10px}.years em{font-size:1.3rem;line-height:1.15}.years p{margin:0}
+
+#skills{background:linear-gradient(#a3c0e6,#d9ecfb)}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:end}
+.folder{border:0;background:none;padding:0;text-align:left}
+.paper{display:block;height:66px;margin:0 18px;overflow:hidden;padding:6px 18px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(#fff 0 29px,#cddcec 29px 30px);font-family:"Patrick Hand","Comic Neue",cursive;font-size:1.05rem;transition:height .7s cubic-bezier(.3,1.25,.5,1)}
+.paper span{display:list-item;margin-left:14px;line-height:30px;white-space:nowrap}
+.folder:hover .paper{height:100px}.folder.open .paper{height:256px}
+.tab{display:grid;place-items:center;min-height:110px;margin-top:-4px;position:relative;padding:14px;border-radius:10px 10px 36px 36px;background:linear-gradient(#22dcff,#00b4ec);color:#fff;font-size:1.25rem;text-align:center;box-shadow:0 14px 22px rgba(0,50,90,.3)}
+
+#desktop{background:linear-gradient(#e8f8ff,#cfeeff)}
+.laptop{max-width:760px;margin:auto;perspective:1600px}
+.lid{aspect-ratio:16/10;padding:11px;border-radius:18px 18px 4px 4px;background:#2b3138;transform-origin:bottom;transform:rotateX(88deg);transition:transform 1.3s cubic-bezier(.25,.85,.25,1)}
+.open .lid{transform:none}
+.screen{height:100%;display:flex;flex-direction:column;border-radius:9px;overflow:hidden;background:linear-gradient(#59cbe0,#a4e4e4 62%,#9ed36a 63%,#6cae4a);opacity:0;transition:opacity .5s}
+.open .screen{opacity:1;transition-delay:.8s}
+.menu{display:flex;justify-content:space-between;padding:2px 12px;background:rgba(40,60,70,.55);color:#fff;font-size:.72rem}
+.icons{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-evenly;justify-items:center}
+.app{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:clamp(.58rem,1.8vw,.82rem);color:var(--ink);text-decoration:none;transition:translate .25s cubic-bezier(.3,2,.5,1)}
+.app:hover{translate:0 -8px}
+.app i{width:clamp(28px,7vw,52px);aspect-ratio:1;border-radius:24%;display:grid;place-items:center;background:var(--c);box-shadow:0 4px 9px rgba(0,40,70,.3)}
+.app svg{width:62%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dir i{aspect-ratio:4/3;border-radius:3px 9px 9px 9px;background:linear-gradient(#7fd6ff,#38aef0)}
+.base{height:14px;margin:0 -14px;border-radius:2px 2px 16px 16px;background:linear-gradient(#e6ebef,#97a3ad)}
+.software{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:60px}
+.software h2{margin:0;font-size:clamp(2rem,5vw,3rem)}
+.software .app{font-size:.8rem}.software .app i{width:52px}
+
+#sketching{background:var(--yellow)}
+#sketching h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:2.4rem;margin:26px 0 12px}
+#cad{background:#fdfcf0}#graphic{background:#e6f4fb}#corporate{background:var(--pink)}#logo,#booth{background:#fdfcf0}
+#tshirt{background:linear-gradient(#fdfcf0 40%,#8fbbee)}#model{background:linear-gradient(#fdfcf0,#bfe0fa)}
+.note{border-radius:24px;padding:14px 26px;background:var(--yellow);margin-bottom:26px}
+.note.pink{background:var(--pink)}.note.blue{background:#c6ebff}
+
+#projects{background:linear-gradient(#e9f7ff,#bde4ff)}
+.slider{margin:0 calc(50% - 50vw)}
+.track{--w:min(370px,74vw);display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:45px calc(50% - var(--w)/2);scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}.track.drag{scroll-snap-type:none;cursor:grabbing}
+.card{flex:0 0 var(--w);scroll-snap-align:center;text-align:center;padding:14px 14px 20px;border-radius:26px;background:#fff;transform:scale(var(--s,.8));opacity:var(--o,.6);cursor:pointer;user-select:none}
+.card.centre{box-shadow:0 28px 55px rgba(10,50,90,.3)}
+.card .slot{height:300px;pointer-events:none}.card img{-webkit-user-drag:none}
+.card h3{margin:8px 0;font:italic 400 2.6rem var(--serif);color:var(--t)}
+.view{display:inline-block;padding:5px 20px;border-radius:99px;background:var(--t);color:#fff;font-size:.85rem}
+.arrows{display:flex;justify-content:center;align-items:center;gap:18px}
+.arrows button{width:50px;height:50px;border:0;border-radius:50%;background:#229cf5;color:#fff;font-size:1.3rem;transition:scale .2s}.arrows button:hover{scale:1.15}
+dialog{width:min(760px,94vw);max-height:90vh;border:0;border-radius:28px;padding:28px;color:var(--ink)}
+dialog[open]{animation:zoom .45s cubic-bezier(.2,1.2,.4,1)}@keyframes zoom{from{opacity:0;scale:.8}}
+dialog::backdrop{background:rgba(8,30,55,.65)}
+dialog h3{margin:0;font:italic 400 3.4rem var(--serif)}dialog .slot{margin-top:14px}
+dialog form{position:sticky;bottom:0;text-align:center;margin-top:14px}
+dialog form button{border:0;border-radius:99px;padding:8px 30px;background:var(--ink);color:#fff}
+
+#contact{background:linear-gradient(#fbfaf6,#8ecbff)}
+#contact h2{color:#e3559f}#contact h2 em{color:var(--ink);--c:var(--pink)}
+#contact .slot{min-height:380px;border-radius:200px 200px 24px 24px}
+.links a{display:block;width:max-content;max-width:100%;margin:12px 0;padding:10px 24px;border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;transition:translate .25s}
+.links a:hover{translate:12px;background:#e3559f;color:#fff}
+footer{text-align:center;padding:18px;background:#8ecbff;font-size:.85rem}
+@media(max-width:760px){section{padding-top:64px;padding-bottom:64px}#education{background:linear-gradient(#1896e6 430px,#fdfcf0 430px)}.title{top:11%}#home .slot{height:44%;width:72vw}.years{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== CLEAN GLASS STYLE ===== */
+:root{--ink:#1d1d1f;--muted:#6e6e73;--blue:#0071e3;--serif:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;
+ --glass:rgba(255,255,255,.55);--edge:1px solid rgba(255,255,255,.85);--soft:0 12px 40px rgba(20,40,80,.09)}
+body{font-family:var(--serif);color:var(--ink);background:#f5f5f7}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;filter:blur(60px);animation:glow 24s ease-in-out infinite alternate;
+ background:radial-gradient(circle at 25% 30%,#bfe0ff 0,transparent 32%),radial-gradient(circle at 75% 35%,#e8d6ff 0,transparent 30%),radial-gradient(circle at 55% 75%,#c9f3e6 0,transparent 32%)}
+@keyframes glow{to{transform:translate(8%,-6%) scale(1.1)}}
+section,#home,#about,#education,#skills,#desktop,#sketching,#cad,#graphic,#corporate,#logo,#tshirt,#booth,#projects,#model,#contact{background:transparent}
+h2,#contact h2{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:600;letter-spacing:-.035em;color:var(--ink);text-align:center;margin:0 0 30px}
+h2 em,#about h2 em,#contact h2 em{font:inherit;background:none;padding:0;color:inherit}
+h3,#sketching h3{font:600 1.5rem var(--serif);letter-spacing:-.02em}
+section>p{text-align:center;color:var(--muted)}
+.hill,.cloud,.cursor{display:none}
+#home{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:100px 20px 0;text-align:center}
+.title{position:static}
+h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:700;letter-spacing:-.05em;line-height:1.02}
+h1>*{display:inline-block;margin-right:.2em}
+h1 span{-webkit-text-stroke:0}
+h1 em,h1 em.year{font:inherit;margin:0 .2em 0 0;background:linear-gradient(90deg,#0071e3,#8e5cf7,#ff5ca8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em.year{display:block;width:max-content;margin:0 auto}
+.pill{margin-top:18px;border:var(--edge);background:var(--glass);color:var(--ink);box-shadow:var(--soft);font-size:1rem;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#home .slot{position:relative;right:auto;bottom:auto;flex:1;min-height:300px;width:min(420px,90vw);height:auto;margin-top:30px;border-radius:32px 32px 0 0}
+nav{background:var(--glass);border:var(--edge);box-shadow:var(--soft);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px)}
+nav a:hover{background:rgba(0,0,0,.07);color:var(--ink)}
+#bar{height:2px;background:var(--blue)}
+.box,.note,.note.pink,.note.blue,#about .aboutbox,.slot,.card,.folder,.software,dialog{background:var(--glass);border:var(--edge);box-shadow:var(--soft);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.box,#about .aboutbox,.note{border-radius:28px!important;margin-top:0;padding:28px 32px}
+#about h2{margin:0 0 30px}
+.slot{border-radius:22px;color:var(--muted);outline:1px dashed rgba(0,0,0,.14);outline-offset:-10px}
+.slot.full{box-shadow:none;border:0;outline:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.slot.full img{border-radius:18px}
+.years{grid-template-columns:130px 1fr}.years em{font:600 1rem var(--serif);color:var(--blue)}
+.folders{align-items:start}
+.folder{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-radius:28px;padding:26px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.folder:hover{transform:translateY(-6px)}
+.tab{display:flex;justify-content:space-between;min-height:0;margin:0;padding:0;background:none;box-shadow:none;color:var(--ink);font-weight:600;text-align:left}
+.tab::after{content:"+";font-weight:300;font-size:1.6rem;color:var(--blue);transition:rotate .4s}
+.open .tab::after{rotate:45deg}
+.paper,.folder:hover .paper{height:0;margin:0;padding:0;background:none;font-family:var(--serif);font-size:.95rem;color:var(--muted)}
+.folder.open .paper{height:256px;margin-top:14px}
+.screen{background:radial-gradient(circle at 20% 90%,#ff9ac1,transparent 50%),radial-gradient(circle at 85% 20%,#7ac8ff,transparent 55%),linear-gradient(135deg,#4b50b8,#8a6fd6)}
+.lid{background:#111}
+.menu{background:rgba(255,255,255,.18)}
+.icons .app{color:#fff}
+.app i{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0)),var(--c);border:1px solid rgba(255,255,255,.4)}
+.dir i{background:linear-gradient(#9fdcff,#3ea8f5)}
+.software{justify-content:center;border-radius:28px;padding:26px}
+.software h2{width:100%;font-size:1.6rem;margin:0}
+.card{border-radius:32px}
+.card.centre{box-shadow:0 30px 70px rgba(20,40,80,.2)}
+.card .slot{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.card h3{font:600 1.6rem var(--serif);color:var(--ink)}
+.view,.card .view{background:var(--blue)}
+.arrows button{background:var(--glass);border:var(--edge);color:var(--ink);box-shadow:var(--soft)}
+dialog{background:rgba(250,250,252,.88);border-radius:32px}
+dialog h3{font:600 2.2rem var(--serif);color:var(--ink)!important}
+dialog::backdrop{background:rgba(20,20,30,.35);backdrop-filter:blur(12px)}
+dialog form button{background:var(--blue)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.links a{margin:0;background:var(--glass);border:var(--edge);box-shadow:var(--soft)}
+.links a:hover{translate:0 -4px;background:var(--blue);color:#fff}
+#contact h2{margin-top:0}
+#contact .slot{border-radius:32px}
+footer{background:transparent;color:var(--muted)}
+@media(max-width:760px){#education{background:transparent}.box,#about .aboutbox,.note{padding:22px}.years{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#desktop">Software</a><a href="#sketching">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+
+<section id="home">
+  <div class="cloud" style="top:13%"></div><div class="cloud" style="top:42%;scale:.6;animation-delay:-24s"></div>
+  <div class="hill"></div>
+  <div class="title">
+    <h1><span>Creative</span><em>Portfolio</em><em class="year">2026</em></h1>
+    <span class="pill">Maisarah Bachik</span>
+    <svg class="cursor" viewBox="0 0 20 28"><path d="M2 2v21l5-5 4 9 4-2-4-8h7z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+  </div>
+  <div class="slot " data-img="photo-hero"><span>photo-hero</span></div>
+</section>
+
+<section id="about"><div class="split">
+  <div><h2>About <em>Me</em></h2><div class="box aboutbox"><p>I'm a Bachelor of Industrial Design with Honours graduate with a strong passion for product innovation, creative storytelling, and user-centred design.</p><p>I believe good design goes beyond aesthetics. It should create meaningful experiences, solve real-world problems, and build emotional connections with people.</p><p>From concept sketching and 3D modelling to prototyping and product development, I enjoy transforming ideas into purposeful solutions that balance functionality, creativity, and visual appeal.</p><p>I'm always eager to explore new possibilities, challenge perspectives, and create designs that make a difference.</p></div></div>
+  <div class="slot " data-img="photo-about"><span>photo-about</span></div>
+</div></section>
+
+<section id="education"><div class="split">
+  <div class="slot " data-img="photo-graduation"><span>photo-graduation</span></div>
+  <div><h2>My <em class="pink">Education</em></h2><div class="box" style="border-radius:8px"><div class="years"><em>2017 - 2021</em><p>Sijil Pelajaran Malaysia (SPM).<br>SMK Bukit Jambul, Pulau Pinang.<br>5A, 3B.</p></div><div class="years"><em>Aug 2022 - July 2023</em><p>Foundations in Creative Arts and Design<br>Universiti Kuala Lumpur Malaysian Italy Design Institute.<br>CGPA = 3.62</p></div><div class="years"><em>Oct 2023 - Sept 2026</em><p>Bachelor of Design (Honours) in Industrial Design.<br>Universiti Kuala Lumpur Malaysian Italy Design Institute.<br>CGPA = 3.72</p></div></div></div>
+</div></section>
+
+<section id="skills"><h2>My <em class="mint">Skills</em></h2><p>Tap a folder to open it.</p><div class="folders"><button class="folder"><span class="paper"><span>Graphic Design</span><span>Packaging Design</span><span>Product Design &amp; Development</span><span>Visual Communication</span><span>Product Photography</span><span>Video Production &amp; Editing</span><span>Creative Direction</span></span><span class="tab">Creative &amp; Design Skills</span></button><button class="folder"><span class="paper"><span>Creative Problem-Solving</span><span>Communication</span><span>Teamwork &amp; Collaboration</span><span>Research &amp; Analysis</span><span>Presentation Skills</span><span>Time Management</span><span>Attention to Detail</span><span>Adaptability</span></span><span class="tab">Soft Skills</span></button><button class="folder"><span class="paper"><span>Sketching</span><span>Model making</span><span>Prototyping</span><span>3D Modelling</span><span>3D Printing</span><span>Laser Cutting</span><span>Product Assembly</span><span>Material Selection</span></span><span class="tab">Technical Skills</span></button></div></section>
+
+<section id="desktop">
+  <div class="laptop" id="laptop"><div class="lid"><div class="screen">
+    <div class="menu"><span>Maisarah's desktop</span><span id="clock"></span></div>
+    <div class="icons"><span class="app" style="--c:#d9534f"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></i>SolidWorks</span><span class="app" style="--c:#1d4e89"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5 18l6-5 3 3 3-3 3 3"/></svg></i>Photoshop</span><span class="app" style="--c:#3b8edb"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 10a5 5 0 0 1 4-3"/></svg></i>Keyshot</span><span class="app" style="--c:#c9771c"><i><svg viewBox="0 0 24 24"><path d="M12 3l6 10-3 6H9l-3-6zM12 3v9"/><circle cx="12" cy="13" r="1.5"/></svg></i>Illustrator</span><span class="app" style="--c:#27b3c2"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></i>Canva</span><span class="app" style="--c:#3d6fe0"><i><svg viewBox="0 0 24 24"><path d="M4 18L12 4l8 14zM12 4v14"/></svg></i>Shapr3D</span><span class="app" style="--c:#2b2f36"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></i>Capcut</span><a class="app dir" href="#graphic"><i></i>Posters</a><a class="app dir" href="#graphic"><i></i>Videos</a><a class="app dir" href="#projects"><i></i>Pictures</a><a class="app dir" href="#sketching"><i></i>Illustrations</a></div>
+  </div></div><div class="base"></div></div>
+  <div class="software"><h2>Software <em class="pink">I use</em></h2><span class="app" style="--c:#d9534f"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></i>SolidWorks</span><span class="app" style="--c:#1d4e89"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5 18l6-5 3 3 3-3 3 3"/></svg></i>Photoshop</span><span class="app" style="--c:#3b8edb"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 10a5 5 0 0 1 4-3"/></svg></i>Keyshot</span><span class="app" style="--c:#c9771c"><i><svg viewBox="0 0 24 24"><path d="M12 3l6 10-3 6H9l-3-6zM12 3v9"/><circle cx="12" cy="13" r="1.5"/></svg></i>Illustrator</span><span class="app" style="--c:#27b3c2"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></i>Canva</span><span class="app" style="--c:#3d6fe0"><i><svg viewBox="0 0 24 24"><path d="M4 18L12 4l8 14zM12 4v14"/></svg></i>Shapr3D</span><span class="app" style="--c:#2b2f36"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></i>Capcut</span></div>
+</section>
+
+<section id="sketching"><h2><em class="pink">Sketching</em></h2>
+  <h3>Traditional</h3><div class="grid"><div class="slot " data-img="sketch-1"><span>sketch-1</span></div><div class="slot " data-img="sketch-2"><span>sketch-2</span></div><div class="slot " data-img="sketch-3"><span>sketch-3</span></div><div class="slot " data-img="sketch-4"><span>sketch-4</span></div><div class="slot " data-img="sketch-5"><span>sketch-5</span></div><div class="slot " data-img="sketch-6"><span>sketch-6</span></div></div>
+  <h3>Digital</h3><div class="grid"><div class="slot " data-img="digital-1"><span>digital-1</span></div><div class="slot " data-img="digital-2"><span>digital-2</span></div><div class="slot " data-img="digital-3"><span>digital-3</span></div><div class="slot " data-img="digital-4"><span>digital-4</span></div><div class="slot " data-img="digital-5"><span>digital-5</span></div></div>
+</section>
+<section id="cad"><h2>3D <em class="mint">CAD</em></h2><div class="grid"><div class="slot " data-img="cad-1"><span>cad-1</span></div><div class="slot " data-img="cad-2"><span>cad-2</span></div><div class="slot " data-img="cad-3"><span>cad-3</span></div><div class="slot " data-img="cad-4"><span>cad-4</span></div><div class="slot " data-img="cad-5"><span>cad-5</span></div><div class="slot " data-img="cad-6"><span>cad-6</span></div><div class="slot " data-img="cad-7"><span>cad-7</span></div><div class="slot " data-img="cad-8"><span>cad-8</span></div></div></section>
+<section id="graphic"><h2>Graphic <em class="yellow">Design</em></h2><div class="grid"><div class="slot " data-img="graphic-1"><span>graphic-1</span></div><div class="slot " data-img="graphic-2"><span>graphic-2</span></div><div class="slot " data-img="graphic-3"><span>graphic-3</span></div><div class="slot " data-img="graphic-4"><span>graphic-4</span></div><div class="slot " data-img="graphic-5"><span>graphic-5</span></div><div class="slot " data-img="graphic-6"><span>graphic-6</span></div><div class="slot " data-img="graphic-7"><span>graphic-7</span></div><div class="slot " data-img="graphic-8"><span>graphic-8</span></div></div></section>
+<section id="corporate"><h2>Corporate <em class="yellow">Design</em></h2><div class="grid"><div class="slot " data-img="corporate-1"><span>corporate-1</span></div><div class="slot " data-img="corporate-2"><span>corporate-2</span></div><div class="slot " data-img="corporate-3"><span>corporate-3</span></div><div class="slot " data-img="corporate-4"><span>corporate-4</span></div><div class="slot " data-img="corporate-5"><span>corporate-5</span></div><div class="slot " data-img="corporate-6"><span>corporate-6</span></div><div class="slot " data-img="corporate-7"><span>corporate-7</span></div><div class="slot " data-img="corporate-8"><span>corporate-8</span></div><div class="slot " data-img="corporate-9"><span>corporate-9</span></div></div></section>
+<section id="logo"><h2>Logo <em class="mint">Design</em></h2><div class="note"><p>I was tasked with developing a logo for an AI chatbot platform. I used Adobe Illustrator to explore different concepts, experimenting with abstract geometric shapes, star-inspired elements, and fluid gradients.</p><p>I chose a modern and futuristic direction to represent AI, innovation, and intelligent communication, creating a clean, memorable, and approachable visual identity that reflects the company's digital capabilities.</p></div><div class="grid"><div class="slot " data-img="logo-1"><span>logo-1</span></div><div class="slot " data-img="logo-2"><span>logo-2</span></div><div class="slot " data-img="logo-3"><span>logo-3</span></div><div class="slot " data-img="logo-4"><span>logo-4</span></div><div class="slot " data-img="logo-5"><span>logo-5</span></div><div class="slot " data-img="logo-6"><span>logo-6</span></div></div></section>
+<section id="tshirt"><h2>T-shirt <em class="mint">Design</em></h2><div class="note pink"><p>Designed a club jersey that represents the club’s identity, featuring a Y2K-inspired theme with bold graphics, futuristic elements, and striking colour combinations.</p><p>Explored various layouts, patterns, and graphic placements to create a sporty yet distinctive design that reflects the club’s personality.</p><p>Developed and executed the jersey design using Adobe Illustrator.</p></div><div class="grid"><div class="slot " data-img="jersey-1"><span>jersey-1</span></div><div class="slot " data-img="jersey-2"><span>jersey-2</span></div><div class="slot " data-img="jersey-3"><span>jersey-3</span></div><div class="slot " data-img="jersey-4"><span>jersey-4</span></div></div></section>
+<section id="booth"><h2>Exhibition <em class="mint">Backdrop Booth</em></h2><div class="note blue"><p>Designed exhibition backdrop graphics for an international exhibition, focusing on presenting the company's products and information in a clear, professional, and visually engaging layout.</p><p>Developed the artwork using Adobe Photoshop and Adobe Illustrator, ensuring consistency in layout, alignment, colours, and overall presentation.</p><p>Coordinated directly with the printing vendor to prepare print-ready files, communicate specifications, and ensure accurate printing and proper alignment during production.</p><p>The final backdrops were used for exhibition booths in the United States and India.</p></div><div class="grid"><div class="slot " data-img="booth-1"><span>booth-1</span></div><div class="slot " data-img="booth-2"><span>booth-2</span></div><div class="slot " data-img="booth-3"><span>booth-3</span></div><div class="slot " data-img="booth-4"><span>booth-4</span></div><div class="slot " data-img="booth-5"><span>booth-5</span></div><div class="slot " data-img="booth-6"><span>booth-6</span></div></div></section>
+
+<section id="projects"><h2>Project <em class="pink">Designs</em></h2><p>Swipe or drag, then select the centre project.</p>
+  <div class="slider"><div class="track" id="track"><article class="card" style="--t:#8a3b24"><div class="slot " data-img="dapur-1"><span>dapur-1</span></div><h3>Dapur Warisan</h3><span class="view">View project</span><template><h3 style="color:#8a3b24">Dapur Warisan</h3><p>Dapur Warisan is a Final Year Project that explores the relationship between food, culture, and everyday objects through design. Inspired by Malaysia’s rich culinary heritage, the project translates traditional cooking values into a contemporary and functional design approach.</p><p>Through research on local food practices, materials, and user behaviour, the project seeks to preserve cultural identity while adapting it to modern lifestyles.</p><p>By combining tradition with contemporary design thinking, Dapur Warisan highlights how everyday objects can become a medium for storytelling, heritage appreciation, and cultural continuity.</p><div class="slot " data-img="dapur-1"><span>dapur-1</span></div><div class="slot " data-img="dapur-2"><span>dapur-2</span></div><div class="slot " data-img="dapur-3"><span>dapur-3</span></div><div class="slot " data-img="dapur-4"><span>dapur-4</span></div></template></article><article class="card" style="--t:#c58a10"><div class="slot " data-img="gleam-1"><span>gleam-1</span></div><h3>Gleam</h3><span class="view">View project</span><template><h3 style="color:#c58a10">Gleam</h3><p>A jellyfish-inspired multifunctional night lamp that combines ambient lighting with practical jewellery storage.</p><p>Developed the product concept through initial sketches and 3D modelling using SolidWorks, exploring organic forms, flowing tentacle details, and functional features.</p><p>Created realistic product visualizations using KeyShot and prepared the final presentation layout using Adobe Illustrator and Photoshop.</p><p>The project focused on balancing aesthetics, functionality, and product usability through a playful yet practical design approach.</p><div class="slot " data-img="gleam-1"><span>gleam-1</span></div><div class="slot " data-img="gleam-2"><span>gleam-2</span></div><div class="slot " data-img="gleam-3"><span>gleam-3</span></div><div class="slot " data-img="gleam-4"><span>gleam-4</span></div></template></article><article class="card" style="--t:#1673c4"><div class="slot " data-img="orcax-1"><span>orcax-1</span></div><h3>OrcaX</h3><span class="view">View project</span><template><h3 style="color:#1673c4">OrcaX</h3><p>An orca-inspired rescue boat concept developed to enhance safety and stability during high-wave rescue operations.</p><p>Started with initial hand sketches to explore the form and ergonomics, followed by detailed 3D modelling using SolidWorks. Developed physical prototypes through 3D printing to evaluate the form, proportions, and overall design.</p><p>The project focused on translating biomimicry principles into a functional rescue boat design, combining streamlined aesthetics with practical safety features.</p><div class="slot " data-img="orcax-1"><span>orcax-1</span></div><div class="slot " data-img="orcax-2"><span>orcax-2</span></div><div class="slot " data-img="orcax-3"><span>orcax-3</span></div><div class="slot " data-img="orcax-4"><span>orcax-4</span></div></template></article><article class="card" style="--t:#4f86b8"><div class="slot " data-img="pillow-1"><span>pillow-1</span></div><h3>Pill-ow</h3><span class="view">View project</span><template><h3 style="color:#4f86b8">Pill-ow</h3><p>Designed Pill-ow, a creative pillow concept inspired by pill bottle packaging, exploring comfort and better sleep through a playful and memorable product presentation.</p><p>Developed the visual identity, packaging graphics, and promotional visuals using Adobe Illustrator and Adobe Photoshop.</p><p>Explored typography, colour combinations, image composition, and product mockups to create a cohesive visual direction that communicates the concept effectively.</p><p>The project focused on combining creative packaging design with engaging visual storytelling and product branding.</p><div class="slot " data-img="pillow-1"><span>pillow-1</span></div><div class="slot " data-img="pillow-2"><span>pillow-2</span></div><div class="slot " data-img="pillow-3"><span>pillow-3</span></div><div class="slot " data-img="pillow-4"><span>pillow-4</span></div></template></article><article class="card" style="--t:#7a3d12"><div class="slot " data-img="vallaivu-1"><span>vallaivu-1</span></div><h3>Vallaivu</h3><span class="view">View project</span><template><h3 style="color:#7a3d12">Vallaivu</h3><p>Vallaivu, meaning “curve” in Tamil, is my first furniture design project, inspired by Penang's rich cultural heritage and the origins of Nasi Kandar.</p><p>Drawing inspiration from the traditional carrying basket, the design translates its distinctive handle and curves into a contemporary furniture piece.</p><p>Using a heated UPVC pipe to manipulate the shape, the project allowed me to explore material selection, heat manipulation techniques and hands-on craftsmanship.</p><p>Blending cultural storytelling with modern elegance, Vallaivu celebrates Penang's multicultural identity through form and design.</p><div class="slot " data-img="vallaivu-1"><span>vallaivu-1</span></div><div class="slot " data-img="vallaivu-2"><span>vallaivu-2</span></div><div class="slot " data-img="vallaivu-3"><span>vallaivu-3</span></div><div class="slot " data-img="vallaivu-4"><span>vallaivu-4</span></div></template></article><article class="card" style="--t:#2b6fb0"><div class="slot " data-img="spacepro-1"><span>spacepro-1</span></div><h3>SpacePro</h3><span class="view">View project</span><template><h3 style="color:#2b6fb0">SpacePro</h3><p>Designed SpacePro, a multifunctional backpack concept focused on improving everyday convenience, security, and comfort for students, commuters, and travelers.</p><p>Developed the product concept by exploring practical storage solutions, ergonomic features, and smart integrations, including anti-theft zippers, USB connectivity, wireless charging compartments, and padded straps.</p><p>The design combines functional innovation with a modern, minimalist aesthetic, addressing everyday carrying needs through a practical and distinctive product design.</p><div class="slot " data-img="spacepro-1"><span>spacepro-1</span></div><div class="slot " data-img="spacepro-2"><span>spacepro-2</span></div><div class="slot " data-img="spacepro-3"><span>spacepro-3</span></div><div class="slot " data-img="spacepro-4"><span>spacepro-4</span></div></template></article></div>
+  <div class="arrows"><button data-go="-1" aria-label="Previous">&#8592;</button><span id="count"></span><button data-go="1" aria-label="Next">&#8594;</button></div></div>
+</section>
+
+<section id="model"><h2>Model Making <em class="mint">Techniques</em></h2><div class="grid"><div><div class="slot " data-img="model-1"><span>model-1</span></div><p style="text-align:center">3D Printing</p></div><div><div class="slot " data-img="model-2"><span>model-2</span></div><p style="text-align:center">Laser Cutting</p></div><div><div class="slot " data-img="model-3"><span>model-3</span></div><p style="text-align:center">Foam Modelling</p></div><div><div class="slot " data-img="model-4"><span>model-4</span></div><p style="text-align:center">Fabrication</p></div></div><div class="note blue" style="margin-top:20px"><p>Explored various physical model-making techniques to transform product concepts into tangible prototypes. Gained hands-on experience in 3D printing, laser cutting, foam modelling, and fabrication, applying different materials and processes to develop product forms, evaluate proportions, and refine design details.</p><p>These techniques strengthened my understanding of prototyping, material exploration, craftsmanship, and the practical process of bringing design concepts to life.</p></div></section>
+
+<section id="contact"><div class="split">
+  <div class="slot " data-img="photo-contact"><span>photo-contact</span></div>
+  <div><h2>Work <em class="pink">with Me</em></h2><div class="links"><a href="mailto:maisarahbachik@gmail.com">maisarahbachik@gmail.com</a><a href="https://www.linkedin.com/in/maisarah-bachik-675631300/">LinkedIn</a></div></div>
+</div></section>
+<footer>Maisarah's Portfolio 2026</footer>
+
+<dialog id="viewer"><div id="detail"></div><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const $ = s => document.querySelector(s);
+// Picture slots: upload a file with the slot's name (.jpg, .png or .jpeg) and it appears
+function fill(slot) {
+  const types = ['jpg','png','jpeg'];
+  const img = new Image();
+  let i = 0;
+  img.alt = slot.dataset.img.replace('-', ' ');
+  img.onload = () => { slot.replaceChildren(img); slot.classList.add('full'); };
+  img.onerror = () => { if (++i < types.length) img.src = slot.dataset.img + '.' + types[i]; };
+  img.src = slot.dataset.img + '.' + types[0];
+}
+document.querySelectorAll('.slot').forEach(fill);
+document.querySelectorAll('.folder').forEach(f => f.onclick = () => f.classList.toggle('open'));
+
+// project slider: the card nearest the centre grows
+const track = $('#track'), cards = [...track.children], viewer = $('#viewer');
+let current = 0, down = null, moved = false;
+function paint() {
+  const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+  let best = Infinity;
+  cards.forEach((c, i) => {
+    const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+    const near = Math.max(0, 1 - d / c.offsetWidth);
+    c.style.setProperty('--s', .78 + .3 * near);
+    c.style.setProperty('--o', .55 + .45 * near);
+    if (d < best) { best = d; current = i; }
+  });
+  cards.forEach((c, i) => c.classList.toggle('centre', i === current));
+  $('#count').textContent = (current + 1) + ' / ' + cards.length;
+}
+function go(i) {
+  const c = cards[(i + cards.length) % cards.length];
+  track.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior:'smooth' });
+}
+function open(card) {
+  $('#detail').replaceChildren(card.querySelector('template').content.cloneNode(true));
+  $('#detail').querySelectorAll('.slot').forEach(fill);
+  viewer.showModal(); viewer.scrollTop = 0;
+}
+cards.forEach((c, i) => {
+  c.tabIndex = 0;
+  c.onclick = () => { if (!moved) i === current ? open(c) : go(i); };
+  c.onkeydown = e => { if (e.key === 'Enter') open(c); };
+});
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(current + Number(b.dataset.go)));
+track.addEventListener('scroll', paint, { passive:true });
+addEventListener('resize', paint);
+track.onpointerdown = e => { moved = false; if (e.pointerType === 'mouse') down = { x:e.clientX, left:track.scrollLeft }; };
+addEventListener('pointermove', e => {
+  if (!down) return;
+  const dx = e.clientX - down.x;
+  if (Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); track.scrollLeft = down.left - dx; }
+});
+addEventListener('pointerup', () => { if (down && moved) { track.classList.remove('drag'); go(current); } down = null; });
+paint();
+
+const seen = new IntersectionObserver(l => l.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold:.04 });
+document.querySelectorAll('section:not(#home)').forEach(s => { s.classList.add('reveal'); seen.observe(s); });
+new IntersectionObserver(([e]) => $('#laptop').classList.toggle('open', e.intersectionRatio >= .4), { threshold:[0,.4] }).observe($('#laptop'));
+addEventListener('scroll', () => $('#bar').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`, { passive:true });
+const clock = () => $('#clock').textContent = new Date().toLocaleString([], { weekday:'short', hour:'2-digit', minute:'2-digit' });
+clock(); setInterval(clock, 10000);
+</script>
+</body>
+</html>
